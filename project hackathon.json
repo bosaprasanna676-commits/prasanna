@@ -1,0 +1,215 @@
+{
+    "widgets": [
+        {
+            "type": "static-text",
+            "title": "Welcome to HerPath AI",
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 4,
+            "content": "HerPath AI is your personalized career and learning navigator. We help you transition into tech careers through a realistic, compassionate five-stage journey:\n\n**PROFILE** → **MATCH** → **PLAN** → **PROVE** → **ADAPT**\n\nThis tool analyzes your unique background, matches you with achievable roles, creates a personalized learning plan that respects your time and budget, helps you build proof-of-readiness projects, and supports you when life gets in the way. Let's begin your journey."
+        },
+        {
+            "type": "text-input",
+            "title": "Career Goal",
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 4,
+            "placeholder": "e.g., I want to become a frontend developer, or I'm interested in data analytics"
+        },
+        {
+            "type": "text-input",
+            "title": "Current Education",
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 4,
+            "placeholder": "e.g., Bachelor's in Marketing, some online courses in Python"
+        },
+        {
+            "type": "text-input",
+            "title": "Technical Skills",
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 4,
+            "placeholder": "e.g., Basic HTML/CSS, Excel, SQL beginner, familiar with Canva"
+        },
+        {
+            "type": "text-input",
+            "title": "Soft Skills",
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 4,
+            "placeholder": "e.g., Project management, communication, problem-solving, teaching"
+        },
+        {
+            "type": "text-input",
+            "title": "Experience and Projects",
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 4,
+            "placeholder": "Describe your work experience, volunteer work, side projects, or anything you've built or contributed to"
+        },
+        {
+            "type": "select",
+            "title": "Available Weekly Learning Hours",
+            "x": 0,
+            "y": 16,
+            "width": 6,
+            "height": 2,
+            "placeholder": "Select your realistic weekly time commitment",
+            "options": [
+                "1-2 hours",
+                "3-4 hours",
+                "5-6 hours",
+                "7-8 hours",
+                "9-10 hours",
+                "10+ hours"
+            ],
+            "defaultValue": "5-6 hours",
+            "isOptional": false
+        },
+        {
+            "type": "select",
+            "title": "Learning Budget",
+            "x": 6,
+            "y": 16,
+            "width": 6,
+            "height": 2,
+            "placeholder": "Select your monthly learning budget",
+            "options": [
+                "No budget (free only)",
+                "Under $20/month",
+                "$20-$50/month",
+                "$50-$100/month",
+                "$100+/month"
+            ],
+            "defaultValue": "Under $20/month",
+            "isOptional": false
+        },
+        {
+            "type": "text-input",
+            "title": "Optional Constraints",
+            "x": 0,
+            "y": 18,
+            "width": 12,
+            "height": 4,
+            "placeholder": "Any constraints we should know? e.g., Need remote work, prefer asynchronous learning, health considerations, caring responsibilities",
+            "isOptional": true
+        },
+        {
+            "x": 0,
+            "y": 22,
+            "width": 12,
+            "height": 12,
+            "title": "Career Role Matches",
+            "type": "inferred-text",
+            "prompt": "You are a compassionate career advisor specializing in tech transitions. Analyze this profile:\n\nCareer Goal: [Career Goal]\nEducation: [Current Education]\nTechnical Skills: [Technical Skills]\nSoft Skills: [Soft Skills]\nExperience: [Experience and Projects]\nWeekly Hours: [Available Weekly Learning Hours]\nBudget: [Learning Budget]\nConstraints: [Optional Constraints]\n\nGenerate 2-3 realistic, achievable tech career role matches. For each role provide:\n\n**Role Title**\n- Fit Score: X/100 (be honest and realistic)\n- Why This Fits: Explain specifically how their background aligns\n- Transferable Skills: List 3-5 skills they already have that apply\n- Skill Gaps: List gaps with priority (Critical/Important/Nice-to-have)\n- Proof of Readiness Example: One concrete project they could build\n- Assumptions: Any assumptions about their goals or context\n- Difficulty Level: Entry/Mid-level and estimated timeline\n\nBe encouraging but realistic. Never guarantee employment. Focus on roles where their existing skills give them a genuine advantage.",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "type": "text-input",
+            "title": "Selected Target Role",
+            "x": 0,
+            "y": 34,
+            "width": 12,
+            "height": 4,
+            "placeholder": "Enter the role you want to pursue from the matches above, e.g., Junior Frontend Developer"
+        },
+        {
+            "x": 0,
+            "y": 38,
+            "width": 12,
+            "height": 10,
+            "title": "Transferable Skills Map",
+            "type": "inferred-text",
+            "prompt": "Based on this profile and their selected target role:\n\nTarget Role: [Selected Target Role]\nTechnical Skills: [Technical Skills]\nSoft Skills: [Soft Skills]\nExperience: [Experience and Projects]\nCareer Matches Analysis: [Career Role Matches]\n\nCreate a comprehensive Transferable Skills Map:\n\n**Your Existing Technical Skills**\n(List what they already have and how it applies to the target role)\n\n**Your Transferable Soft Skills**\n(Highlight soft skills that give them an edge in this role)\n\n**Skills to Develop**\n- Critical Priority: (Must-have for the role)\n- High Priority: (Important for competitiveness)\n- Medium Priority: (Valuable but can learn on the job)\n\nFor each skill to develop, briefly note why it matters and how it connects to their existing knowledge.",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 48,
+            "width": 12,
+            "height": 12,
+            "title": "Personalized Learning Plan",
+            "type": "inferred-text",
+            "prompt": "Create a realistic 30/60/90-day learning plan for this person:\n\nTarget Role: [Selected Target Role]\nWeekly Hours Available: [Available Weekly Learning Hours]\nBudget: [Learning Budget]\nSkills Map: [Transferable Skills Map]\nConstraints: [Optional Constraints]\n\n**30/60/90-Day Learning Plan**\n\n**Days 1-30: Foundation**\n- Primary Focus: (What to learn)\n- Recommended Resources: (Specific courses/books/docs within budget)\n- Weekly Time Breakdown: (How to use their available hours)\n- Milestone: (What they should be able to do)\n\n**Days 31-60: Building**\n- Primary Focus:\n- Recommended Resources:\n- Weekly Time Breakdown:\n- Milestone:\n\n**Days 61-90: Integration**\n- Primary Focus:\n- Recommended Resources:\n- Weekly Time Breakdown:\n- Milestone:\n\n**Budget Allocation:** Show how to use their budget effectively across the 90 days.\n\nBe realistic about what's achievable with their time and budget. Prioritize free/affordable resources. Build on their existing knowledge.",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 60,
+            "width": 12,
+            "height": 12,
+            "title": "Weekly Schedule: Weeks 1-4",
+            "type": "inferred-text",
+            "prompt": "Create a realistic weekly schedule for the first 4 weeks based on:\n\nAvailable Hours: [Available Weekly Learning Hours]\nLearning Plan: [Personalized Learning Plan]\nConstraints: [Optional Constraints]\n\n**Week 1: Getting Started**\n- Monday-Sunday breakdown using their actual available hours\n- Specific daily tasks and time allocations\n- What to focus on each day\n\n**Week 2: Building Momentum**\n- Daily schedule\n- How to balance learning with practice\n\n**Week 3: Deepening Understanding**\n- Daily schedule\n- When to review vs. learn new material\n\n**Week 4: First Checkpoint**\n- Daily schedule\n- Review and assessment activities\n\n**Scheduling Tips:**\n- How to fit learning into their real life\n- What to do if they miss a session\n- Signs they're on track\n\nBe compassionate and realistic. Build in flexibility. Assume life happens.",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 72,
+            "width": 12,
+            "height": 12,
+            "title": "Proof of Learning Projects",
+            "type": "inferred-text",
+            "prompt": "Design 2-3 realistic proof-of-learning projects for:\n\nTarget Role: [Selected Target Role]\nSkills Map: [Transferable Skills Map]\nAvailable Time: [Available Weekly Learning Hours]\nLearning Plan: [Personalized Learning Plan]\n\nFor each project provide:\n\n**Project Title**\n- Objective: What it demonstrates\n- Skills Demonstrated: Specific technical and soft skills\n- Effort Estimate: Realistic hours needed\n- Timeline: When in the 90-day plan to build it\n- Deliverables: What to create (code, documentation, presentation)\n- Presentation Guidance: How to showcase it (portfolio, GitHub, case study)\n- Connection to Real Work: How it relates to actual job tasks\n- Difficulty Level: Appropriate for their current skill level\n\n**Portfolio Strategy:**\nHow to present these projects together to show readiness for the target role.\n\nMake projects achievable but impressive. They should demonstrate job-ready skills, not just tutorials completed.",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "x": 0,
+            "y": 84,
+            "width": 12,
+            "height": 10,
+            "title": "Readiness Indicator",
+            "type": "inferred-text",
+            "prompt": "Analyze this person's readiness for their target role:\n\nTarget Role: [Selected Target Role]\nCurrent Profile:\n- Technical Skills: [Technical Skills]\n- Soft Skills: [Soft Skills]\n- Experience: [Experience and Projects]\n\nSkills Development:\n- Skills Map: [Transferable Skills Map]\n- Learning Plan: [Personalized Learning Plan]\n- Projects: [Proof of Learning Projects]\n\n**Readiness Score: X%**\n\n**Current Stage:** (Not Yet Ready / Foundation Building / Actively Preparing / Nearly Ready / Job-Ready)\n\n**Readiness Breakdown:**\n- Technical Skills: X% (what's strong, what's missing)\n- Practical Experience: X% (project portfolio assessment)\n- Job Search Preparedness: X% (resume, portfolio, networking)\n- Soft Skills & Transferability: X% (existing advantages)\n\n**To Increase Readiness:**\n1. (Most impactful next step)\n2. (Second priority)\n3. (Third priority)\n\n**Realistic Timeline:** When they could start applying based on completing the plan.\n\nBe honest and encouraging. Readiness is a spectrum. Focus on progress, not perfection.",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        },
+        {
+            "type": "text-input",
+            "title": "Recovery Check In",
+            "x": 0,
+            "y": 94,
+            "width": 12,
+            "height": 4,
+            "placeholder": "Life happens! If you've fallen behind, tell us what's going on: what you've completed, what you've missed, and any new constraints or challenges",
+            "isOptional": true
+        },
+        {
+            "x": 0,
+            "y": 98,
+            "width": 12,
+            "height": 12,
+            "title": "Compassionate Recovery Plan",
+            "type": "inferred-text",
+            "prompt": "This person has fallen behind on their learning journey. Create a compassionate recovery plan:\n\nOriginal Plan: [Personalized Learning Plan]\nOriginal Schedule: [Weekly Schedule: Weeks 1-4]\nWhat's Happening: [Recovery Check In]\nAvailable Hours: [Available Weekly Learning Hours]\nConstraints: [Optional Constraints]\n\n**Recovery Plan: Getting Back on Track**\n\n**First, Acknowledge Reality:**\n(Validate their situation. Life happens. This doesn't mean failure.)\n\n**What to Keep:**\n(Which parts of the original plan are still relevant and achievable)\n\n**What to Adjust:**\n(What needs to change given new circumstances)\n\n**Revised Priorities:**\n1. (Most critical skill/project to focus on)\n2. (Second priority)\n3. (Can wait or be dropped)\n\n**Gentle Restart Schedule:**\n- Week 1: (Ease back in, rebuild habit)\n- Week 2: (Build momentum)\n- Week 3-4: (Find sustainable rhythm)\n\n**New Milestones:**\n(Realistic checkpoints for next 30 days)\n\n**Self-Compassion Reminder:**\n(Encouraging message about progress over perfection)\n\nBe kind, realistic, and solution-focused. Help them find a sustainable path forward, not guilt them about the past.",
+            "parameters": {
+                "model": "bedrock-anthropic.claude-4-6-sonnet-v1-0",
+                "temperature": 0
+            }
+        }
+    ]
+}
